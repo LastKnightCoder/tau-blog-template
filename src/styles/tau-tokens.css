@@ -34,6 +34,9 @@
   /* accent：blog 的主色（旧配色层覆盖后为蓝），accent-text 用链接色 */
   --tau-accent: var(--color-primary);
   --tau-accent-hover: var(--color-primary-hover);
+  --tau-glow-1: var(--tau-accent-soft);
+  --tau-glow-2: var(--tau-info-soft);
+  --tau-glow-3: var(--tau-warn-soft);
   --tau-accent-soft: var(--color-primary-subtle);
   --tau-accent-text: var(--color-link);
   --tau-focus-ring: 0 0 0 3px var(--color-primary-subtle);

@@ -10,11 +10,12 @@ it("发布的运行时显示步骤代码块和格式 3 插件正文", async () =
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("crypto", webcrypto);
   const pluginCode = `const React = require('react');
+const { GaugeChart } = require('@tau/ui/charts');
 module.exports.default = require('@tau/plugins').definePlugin({
   id:'test.blog',name:'测试',version:'1.0.0',
   editorExtensions:[{id:'test.blog',apiVersion:1,elements:[{
     type:'test.blog',kind:'block',isVoid:true,
-    render:({attributes,children})=>React.createElement('div',attributes,'插件正文已加载',children)
+    render:({attributes,children})=>React.createElement('div',attributes,'插件正文已加载',React.createElement(GaugeChart,{value:75,label:'Chart fixture'}),children)
   }]}],create(){throw Error('不应激活插件')}});`;
   vi.stubGlobal(
     "fetch",
@@ -75,6 +76,7 @@ module.exports.default = require('@tau/plugins').definePlugin({
       async () => {
         await act(async () => new Promise(resolve => setTimeout(resolve, 5)));
         expect(container.textContent).toContain("插件正文已加载");
+        expect(container.querySelector('[role="img"][aria-label="Chart fixture: 75%"]')).not.toBeNull();
         expect(container.querySelector(".code-block-shiki-layer")?.textContent).toContain(
           "CanvasText"
         );
