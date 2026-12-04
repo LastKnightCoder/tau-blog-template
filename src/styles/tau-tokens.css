@@ -11,7 +11,6 @@
   --tau-bg-page: var(--color-bg-page);
   --tau-bg-surface: var(--color-bg-container);
   --tau-bg-surface-hover: var(--color-bg-elevated);
-  --tau-bg-sunken: var(--color-bg-canvas);
 
   /* control */
   --tau-bg-track: var(--color-border-ring-heavy);

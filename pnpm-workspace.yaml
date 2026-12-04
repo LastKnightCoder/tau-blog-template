@@ -1,5 +1,9 @@
+allowBuilds:
+  '@swc/core': set this to true or false
+  esbuild: set this to true or false
 minimumReleaseAgeExclude:
   - '@xiongtao.xt/tau-blog@0.6.0'
   - '@xiongtao.xt/tau-blog@0.7.1'
   - '@xiongtao.xt/tau-blog@0.7.2'
   - '@xiongtao.xt/tau-blog@0.8.0'
+  - '@xiongtao.xt/tau-blog@0.8.1'
